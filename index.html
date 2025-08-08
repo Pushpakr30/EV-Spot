@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Smart EV</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Jost:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top ">
+    <div class="container d-flex align-items-center">
+
+      <h1 class="logo me-auto"><a href="index.html">EV Spot</a></h1>
+      <!-- Uncomment below if you prefer to use an image logo -->
+      <!-- <a href="index.html" class="logo me-auto"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
+          <li><a class="getstarted" href="#login" data-bs-toggle="modal" >Login</a></li>
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+
+  <div class="modal fade" id="login">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="text-center w-100">Login Form</h4>
+            </div>
+            <div class="modal-body">
+                <form action="log.php" method="POST">
+                    <!-- <div class="form-control bggreen mt-3">Username</div> -->
+                    <input type="text" name="username" class="form-control my-2"  placeholder="Username" required/>
+                    <!-- <div class="form-control bggreen mt-3">Password</div> -->
+                    <input type="password" name="password" id="myInput" class="form-control my-2" placeholder="Password" required />
+                  
+                    <select name="role" class="form-control my-2">
+                    <option value="" selected>-Select Role-</option>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                    <option value="technician">Technician</option>
+                    <option value="evmanager">Ev Manager</option>
+                    </select>
+                    <div class="text-center">
+                        <input type="submit" class="bg-success text-light btn px-3 my-3" value="Login"/>
+                        <!-- <a href="#" class="btn btn-outline-light rounded-pill btn-light bggreen text-decoration-none px-4 py-2 mx-3 mt-3" >Login</a> -->
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center">
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-2 order-lg-1" data-aos="fade-up" data-aos-delay="200">
+          <h1>EV Spot : Your Smart EV Fuel Locator</h1>
+          <div class="d-flex justify-content-center justify-content-lg-start">
+            <a href="#register" data-bs-toggle="modal" class="btn-get-started scrollto">Register as User</a>
+           </div>
+        </div>
+        <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-in" data-aos-delay="200">
+          <img src="assets/img/hero-img.png" class="img-fluid animated" alt="">
+        </div>
+      </div>
+    </div>
+
+  </section><!-- End Hero -->
+
+<!-- The Modal -->
+<div class="modal" id="register">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">User - Registration</h4>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <form action="user_register.php" method="POST">
+          <div class="row my-2">
+            <div class="col">
+              <input type="text" class="form-control" placeholder="Enter First Name" name="fname" required>
+            </div>
+            <div class="col">
+              <input type="text" class="form-control" placeholder="Enter Last Name" name="lname"  required>
+            </div>
+          </div>
+          <div class="row  my-2">
+            <div class="col">
+              <input type="email" class="form-control" placeholder="Enter Email id" name="email" required>
+            </div>
+            <div class="col">
+              <input type="text" class="form-control" placeholder="Enter Phone No" pattern="[1-9]{1}[0-9]{9}" maxlength="10"  name="contact"  required>
+            </div>
+          </div>
+          <div class="row  my-2">
+            <div class="col">
+                <textarea  class="form-control" placeholder="Enter Address" required name="address"></textarea>
+            </div>
+          </div>
+          <div class="row  my-2">
+            <div class="col">
+              <select name="city" class="form-control " required>
+                <option value="" selected>-Select City-</option>
+                <option value="Mysuru">Mysuru</option>
+               
+              </select>
+            </div>
+            <div class="col">
+              <select name="state" class="form-control " required>
+                <option value="" selected>-Select State-</option>
+                <option value="Karnataka">Karnataka</option>
+               
+              </select>
+            </div>
+          </div>
+          <div class="row  my-2">
+            <div class="col">
+              <input type="text" class="form-control" placeholder="Enter Username" name="username" required>
+            </div>
+            <div class="col">
+              <input type="password" class="form-control" placeholder="Enter Password"   name="password"  required>
+            </div>
+          </div>
+          <div class="row  my-2">
+            <div class="col">
+              <input type="submit" value="Register" class="form-control" class="btn btn-primary">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal footer -->
+    
+
+    </div>
+  </div>
+</div>
+
+  <main id="main">
+
+    <!-- ======= Clients Section ======= -->
+  
+
+    <!-- ======= About Us Section ======= -->
+    <section id="about" class="about">
+      <div class="container" data-aos="">
+
+        <div class="section-title">
+          <h2>About EV Spot</h2>
+        </div>
+
+        <div class="row content">
+          <div class="col-lg-12">
+            <p>
+              An EV charging station is an infrastructure that supplies the electricity for an Electric Vehicle to get charged. Charging Stations are generally placed near Public areas, Shopping Malls, and places where the density of vehicles is high. These stations are needed when traveling too. For charging at home, electric vehicles have converters on board that can plug into a standard electric outlet. Others either require or can use a charging station that provides electrical conversion, monitoring or safety functionality. The project mainly deals with a simple solution to make charging stations more accessible. 
+            </p>
+           
+          </div>
+         
+        </div>
+
+      </div>
+    </section><!-- End About Us Section -->
+
+  
+
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
